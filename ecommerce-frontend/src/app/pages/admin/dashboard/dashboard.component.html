@@ -1,0 +1,62 @@
+<div class="dashboard-page">
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Manage your e-commerce platform</p>
+        @if (stats()) {
+        <div class="stats-grid">
+            <div class="stat-card card">
+                <span class="stat-icon">📦</span>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats()!.totalProducts }}</span>
+                    <span class="stat-label">Products</span>
+                </div>
+            </div>
+            <div class="stat-card card">
+                <span class="stat-icon">🛒</span>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats()!.totalOrders }}</span>
+                    <span class="stat-label">Total Orders</span>
+                </div>
+            </div>
+            <div class="stat-card card warning">
+                <span class="stat-icon">⏳</span>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats()!.pendingOrders }}</span>
+                    <span class="stat-label">Pending Orders</span>
+                </div>
+            </div>
+            <div class="stat-card card">
+                <span class="stat-icon">👥</span>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats()!.totalUsers }}</span>
+                    <span class="stat-label">Users</span>
+                </div>
+            </div>
+            <div class="stat-card card">
+                <span class="stat-icon">🏷️</span>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats()!.totalCategories }}</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+            </div>
+            <div class="stat-card card">
+                <span class="stat-icon">💬</span>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats()!.totalConversations }}</span>
+                    <span class="stat-label">Conversations</span>
+                </div>
+            </div>
+        </div>
+        }
+        <div class="quick-links">
+            <h3>Quick Actions</h3>
+            <div class="links-grid">
+                <a routerLink="/admin/products" class="link-card card"><span>📦</span> Manage Products</a>
+                <a routerLink="/admin/categories" class="link-card card"><span>🏷️</span> Manage Categories</a>
+                <a routerLink="/admin/orders" class="link-card card"><span>🛒</span> View Orders</a>
+                <a routerLink="/admin/users" class="link-card card"><span>👥</span> Manage Users</a>
+                <a routerLink="/admin/conversations" class="link-card card"><span>💬</span> View Conversations</a>
+            </div>
+        </div>
+    </div>
+</div>

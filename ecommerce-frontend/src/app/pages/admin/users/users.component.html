@@ -1,0 +1,38 @@
+<div class="admin-page">
+    <div class="container">
+        <h1>Users Management</h1>
+        <div class="users-table card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Roles</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (user of users(); track user.id) {
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>@for (role of user.roles; track role) { <span class="badge badge-primary">{{ role }}</span>
+                            }</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" (click)="changeRole(user.id, 'ADMIN')">→
+                                Admin</button>
+                            <button class="btn btn-sm btn-secondary" (click)="changeRole(user.id, 'AGENT')">→
+                                Agent</button>
+                            <button class="btn btn-sm btn-secondary" (click)="changeRole(user.id, 'CLIENT')">→
+                                Client</button>
+                            <button class="btn btn-sm btn-danger" (click)="deleteUser(user.id)">Delete</button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

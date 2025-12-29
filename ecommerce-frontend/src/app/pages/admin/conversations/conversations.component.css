@@ -1,0 +1,113 @@
+.admin-page {
+    padding: 2rem 0;
+}
+
+h1 {
+    margin-bottom: 2rem;
+}
+
+.conversations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.conversation-card {
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.conv-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.conv-id {
+    font-weight: 600;
+}
+
+.conv-date {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.conv-user {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.conv-preview {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+.conversation-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.messages {
+    padding: 1rem;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.message {
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    max-width: 80%;
+}
+
+.message.user {
+    background: var(--primary-100);
+    align-self: flex-end;
+}
+
+.message.bot {
+    background: var(--gray-100);
+    align-self: flex-start;
+}
+
+.sender {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-500);
+}
+
+.message p {
+    margin: 0.25rem 0 0;
+    white-space: pre-wrap;
+}

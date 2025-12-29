@@ -1,0 +1,115 @@
+﻿[33m❯[39m Building...
+[32m✔[39m Building...
+Application bundle generation failed. [2.869 seconds]
+
+npx : 
+[1m[31m[31mX [41;
+31m[[41;97mERROR[41
+;31m][0m 
+[1mNG8004: No pipe 
+found with name 
+'slice'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+At line:1 char:1
++ npx ng build 2>&1 
+| Out-File -FilePath 
+build-errors.txt 
+-Encoding utf ...
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: ([1m[3   
+ 1m[31mX...r-com    
+piler][0m:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+
+    src/app/pages/adm
+in/conversations/conv
+ersations.component.t
+s:18:60:
+[37m      18 │ ...  
+<span 
+class="conv-date">{{ 
+conv.createdAt | 
+[32mslice[37m:0:10 
+}}</span>
+         ╵           
+                     
+                  
+[32m~~~~~[0m
+
+
+[31mX [41;31m[[41;
+97mERROR[41;31m][0m
+ [1mNG8004: No pipe 
+found with name 
+'slice'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/adm
+in/orders/orders.comp
+onent.ts:24:43:
+[37m      24 │      
+             <td>{{ 
+order.orderDate | 
+[32mslice[37m:0:10 
+}}</td>
+         ╵           
+                     
+            
+[32m~~~~~[0m
+
+
+[31mX [41;31m[[41;
+97mERROR[41;31m][0m
+ [1mNG8004: No pipe 
+found with name 
+'slice'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/hom
+e/home.component.ts:1
+00:76:
+[37m      100 │ ...r
+oduct-description">{{
+ product.description 
+| 
+[32mslice[37m:0:60 
+}}...</p>
+          ╵          
+                     
+                  
+[32m~~~~~[0m
+
+
+[31mX [41;31m[[41;
+97mERROR[41;31m][0m
+ [1mNG8004: No pipe 
+found with name 
+'slice'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/my-
+orders/my-orders.comp
+onent.ts:33:48:
+[37m      33 │      
+             
+<p>Date: {{ 
+order.orderDate | 
+[32mslice[37m:0:10 
+}}</p>
+         ╵           
+                     
+                 
+[32m~~~~~[0m
+
+[39m[22m

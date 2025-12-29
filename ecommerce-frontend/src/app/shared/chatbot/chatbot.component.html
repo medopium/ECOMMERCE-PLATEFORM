@@ -1,0 +1,86 @@
+<div class="chatbot-container" [class.open]="isOpen">
+    <!-- Toggle Button -->
+    <button class="chatbot-toggle" (click)="toggleChat()">
+        @if (isOpen) {
+        <span class="toggle-icon">✕</span>
+        } @else {
+        <span class="toggle-icon">💬</span>
+        }
+    </button>
+
+    <!-- Chat Window -->
+    @if (isOpen) {
+    <div class="chatbot-window animate-slide-up">
+        <div class="chatbot-header">
+            <div class="header-info">
+                <span class="bot-avatar">🤖</span>
+                <div>
+                    <h4>ShopAI Assistant</h4>
+                    <p class="status">Online</p>
+                </div>
+            </div>
+            <button class="clear-btn" (click)="clearChat()" title="Clear chat">🗑️</button>
+        </div>
+
+        <div class="chatbot-messages" #messagesContainer>
+            @if (chatService.messages().length === 0) {
+            <div class="welcome-message">
+                <span class="welcome-icon">👋</span>
+                <h5>Welcome to ShopAI!</h5>
+                <p>I'm here to help you find the perfect products. Ask me anything!</p>
+                <div class="quick-actions">
+                    <button class="quick-btn" (click)="sendQuickMessage('Show me electronics')">Electronics</button>
+                    <button class="quick-btn" (click)="sendQuickMessage('Recommend something')">Recommendations</button>
+                    <button class="quick-btn" (click)="sendQuickMessage('Help')">Help</button>
+                </div>
+            </div>
+            }
+
+            @for (message of chatService.messages(); track message.id) {
+            <div class="message" [class.user]="message.sender === 'USER'" [class.bot]="message.sender === 'BOT'">
+                @if (message.sender === 'BOT') {
+                <span class="message-avatar">🤖</span>
+                }
+                <div class="message-content">
+                    <p [innerHTML]="formatMessage(message.content)"></p>
+                </div>
+            </div>
+            }
+
+            @if (chatService.isTyping()) {
+            <div class="message bot">
+                <span class="message-avatar">🤖</span>
+                <div class="message-content typing">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            }
+
+            @if (suggestedProducts.length > 0) {
+            <div class="suggested-products">
+                <p class="suggestions-title">Suggested Products:</p>
+                @for (product of suggestedProducts; track product.id) {
+                <a [routerLink]="['/product', product.id]" class="product-card" (click)="isOpen = false">
+                    <img [src]="product.imageUrl" [alt]="product.name">
+                    <div class="product-info">
+                        <span class="product-name">{{ product.name }}</span>
+                        <span class="product-price">DH {{ product.price }}</span>
+                    </div>
+                </a>
+                }
+            </div>
+            }
+        </div>
+
+        <form class="chatbot-input" (submit)="sendMessage($event)">
+            <input type="text" [(ngModel)]="userMessage" name="message" placeholder="Type your message..."
+                [disabled]="chatService.isTyping()" autocomplete="off">
+            <button type="submit" [disabled]="!userMessage.trim() || chatService.isTyping()">
+                <span>➤</span>
+            </button>
+        </form>
+    </div>
+    }
+</div>

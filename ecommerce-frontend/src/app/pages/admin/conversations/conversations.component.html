@@ -1,0 +1,35 @@
+<div class="admin-page">
+    <div class="container">
+        <h1>Chatbot Conversations</h1>
+        <div class="conversations-grid">
+            @for (conv of conversations(); track conv.id) {
+            <div class="conversation-card card" (click)="selectConversation(conv)">
+                <div class="conv-header">
+                    <span class="conv-id">#{{ conv.id }}</span>
+                    <span class="conv-date">{{ conv.createdAt | slice:0:10 }}</span>
+                </div>
+                <p class="conv-user">{{ conv.username }}</p>
+                <p class="conv-preview">{{ conv.messages.length }} messages</p>
+            </div>
+            }
+        </div>
+        @if (selectedConversation()) {
+        <div class="conversation-modal">
+            <div class="modal-content card">
+                <div class="modal-header">
+                    <h3>Conversation #{{ selectedConversation()!.id }}</h3>
+                    <button class="close-btn" (click)="selectedConversation.set(null)">✕</button>
+                </div>
+                <div class="messages">
+                    @for (msg of selectedConversation()!.messages; track msg.id) {
+                    <div class="message" [class.user]="msg.sender === 'USER'" [class.bot]="msg.sender === 'BOT'">
+                        <span class="sender">{{ msg.sender }}</span>
+                        <p>{{ msg.content }}</p>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

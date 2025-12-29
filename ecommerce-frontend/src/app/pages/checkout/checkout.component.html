@@ -1,0 +1,102 @@
+<div class="checkout-page">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+
+        @if (!cartService.cart() || cartService.cart()!.items.length === 0) {
+        <div class="empty-cart">
+            <p>Your cart is empty. Add some items before checking out.</p>
+            <a routerLink="/" class="btn btn-primary">Go Shopping</a>
+        </div>
+        } @else if (orderPlaced()) {
+        <div class="order-success card">
+            <span class="success-icon">✓</span>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your order. We'll send a confirmation email to {{ customerEmail }}.</p>
+            <p class="order-id">Order ID: #{{ orderId() }}</p>
+            <a routerLink="/" class="btn btn-primary btn-lg">Continue Shopping</a>
+        </div>
+        } @else {
+        <div class="checkout-content">
+            <div class="checkout-form card">
+                <h3>Customer Information</h3>
+                <p class="form-note">
+                    @if (authService.isLoggedIn()) {
+                    You're logged in as <strong>{{ authService.user()?.username }}</strong>
+                    } @else {
+                    No account needed! Just fill in your details below.
+                    }
+                </p>
+
+                <form (ngSubmit)="placeOrder()">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" [(ngModel)]="customerName" name="name" required
+                            placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-input" [(ngModel)]="customerEmail" name="email" required
+                            placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-input" [(ngModel)]="customerPhone" name="phone" required
+                            placeholder="+1 234 567 890">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Delivery Address *</label>
+                        <textarea class="form-input form-textarea" [(ngModel)]="customerAddress" name="address" required
+                            rows="3" placeholder="123 Main Street, City, Country"></textarea>
+                    </div>
+
+                    @if (error()) {
+                    <div class="alert alert-error">{{ error() }}</div>
+                    }
+
+                    <button type="submit" class="btn btn-primary btn-lg w-full"
+                        [disabled]="submitting() || !isFormValid()">
+                        @if (submitting()) {
+                        Processing Order...
+                        } @else {
+                        Place Order - DH {{ cartService.cartTotal().toFixed(2) }}
+                        }
+                    </button>
+                </form>
+            </div>
+
+            <div class="order-summary card">
+                <h3>Order Summary</h3>
+                <div class="order-items">
+                    @for (item of cartService.cart()!.items; track item.id) {
+                    <div class="order-item">
+                        <img [src]="item.productImage" [alt]="item.productName">
+                        <div class="item-info">
+                            <span class="item-name">{{ item.productName }}</span>
+                            <span class="item-qty">Qty: {{ item.quantity }}</span>
+                        </div>
+                        <span class="item-price">DH {{ item.subtotal.toFixed(2) }}</span>
+                    </div>
+                    }
+                </div>
+                <hr>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>DH {{ cartService.cartTotal().toFixed(2) }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span class="free">FREE</span>
+                </div>
+                <hr>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>DH {{ cartService.cartTotal().toFixed(2) }}</span>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

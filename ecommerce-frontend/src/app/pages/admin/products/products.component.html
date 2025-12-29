@@ -1,0 +1,76 @@
+<div class="admin-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>Products Management</h1>
+            <button class="btn btn-primary" (click)="showForm = true; editingProduct = null; resetForm()">+ Add
+                Product</button>
+        </div>
+        @if (showForm) {
+        <div class="form-card card">
+            <h3>{{ editingProduct ? 'Edit' : 'Add' }} Product</h3>
+            <form (ngSubmit)="saveProduct()">
+                <div class="form-row">
+                    <div class="form-group"><label>Name</label><input class="form-input" [(ngModel)]="formData.name"
+                            name="name" required></div>
+                    <div class="form-group"><label>Price</label><input type="number" class="form-input"
+                            [(ngModel)]="formData.price" name="price" required></div>
+                </div>
+                <div class="form-group"><label>Description</label><textarea class="form-input"
+                        [(ngModel)]="formData.description" name="desc"></textarea></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Image URL</label><input class="form-input"
+                            [(ngModel)]="formData.imageUrl" name="image"></div>
+                    <div class="form-group"><label>Category</label>
+                        <select class="form-input" [(ngModel)]="formData.categoryId" name="cat">
+                            @for (cat of categories(); track cat.id) { <option [value]="cat.id">{{ cat.name }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Stock</label><input type="number" class="form-input"
+                            [(ngModel)]="formData.stock" name="stock"></div>
+                    <div class="form-group"><label>Active</label><select class="form-input"
+                            [(ngModel)]="formData.active" name="active">
+                            <option [ngValue]="true">Yes</option>
+                            <option [ngValue]="false">No</option>
+                        </select></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary">Save</button><button
+                        type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button></div>
+            </form>
+        </div>
+        }
+        <div class="products-table card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Active</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (product of products(); track product.id) {
+                    <tr>
+                        <td>{{ product.id }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.categoryName }}</td>
+                        <td>DH {{ product.price }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td><span class="badge" [class.badge-success]="product.active"
+                                [class.badge-danger]="!product.active">{{ product.active ? 'Yes' : 'No' }}</span></td>
+                        <td><button class="btn btn-sm btn-secondary" (click)="editProduct(product)">Edit</button>
+                            <button class="btn btn-sm btn-danger" (click)="deleteProduct(product.id)">Delete</button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

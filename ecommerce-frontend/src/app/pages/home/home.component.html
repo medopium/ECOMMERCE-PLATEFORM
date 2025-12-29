@@ -1,0 +1,135 @@
+<div class="home-page">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Shop Smarter with
+                    <span class="gradient-text">AI-Powered</span>
+                    Assistance
+                </h1>
+                <p class="hero-subtitle">
+                    Discover products tailored to your needs with our intelligent shopping assistant.
+                    Browse, chat, and shop with ease.
+                </p>
+                <div class="hero-actions">
+                    <a routerLink="/cart" class="btn btn-primary btn-lg">Start Shopping</a>
+                    <button class="btn btn-secondary btn-lg" (click)="scrollToProducts()">
+                        View Products
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">📱</div>
+                <div class="floating-card card-2">💻</div>
+                <div class="floating-card card-3">👟</div>
+                <div class="floating-card card-4">📚</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <button class="category-card" [class.active]="selectedCategory() === null"
+                    (click)="selectCategory(null)">
+                    <span class="category-icon">🏷️</span>
+                    <span class="category-name">All</span>
+                </button>
+                @for (category of categories(); track category.id) {
+                <button class="category-card" [class.active]="selectedCategory()?.id === category.id"
+                    (click)="selectCategory(category)">
+                    <span class="category-icon">{{ getCategoryIcon(category.name) }}</span>
+                    <span class="category-name">{{ category.name }}</span>
+                </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    @if (selectedCategory()) {
+                    {{ selectedCategory()!.name }}
+                    } @else {
+                    All Products
+                    }
+                </h2>
+                <p class="products-count">{{ filteredProducts().length }} products</p>
+            </div>
+
+            @if (loading()) {
+            <div class="loading-container">
+                <div class="spinner"></div>
+            </div>
+            } @else {
+            <div class="products-grid grid grid-cols-4">
+                @for (product of filteredProducts(); track product.id) {
+                <div class="product-card card">
+                    <div class="product-image-container">
+                        <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+                        @if (product.stock && product.stock < 10) { <span class="stock-badge">Only {{ product.stock }}
+                            left!</span>
+                            }
+                    </div>
+                    <div class="card-body">
+                        <span class="product-category">{{ product.categoryName }}</span>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-description">{{ product.description | slice:0:60 }}...</p>
+                        <div class="product-footer">
+                            <span class="product-price">DH {{ product.price }}</span>
+                            <div class="product-actions">
+                                <a [routerLink]="['/product', product.id]" class="btn btn-secondary btn-sm">
+                                    View
+                                </a>
+                                <button class="btn btn-primary btn-sm" (click)="addToCart(product)"
+                                    [disabled]="addingToCart() === product.id">
+                                    @if (addingToCart() === product.id) {
+                                    Adding...
+                                    } @else {
+                                    Add 🛒
+                                    }
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3>AI Assistant</h3>
+                    <p>Get smart product recommendations from our chatbot</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3>Fast Checkout</h3>
+                    <p>No account required. Order in seconds</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Secure Shopping</h3>
+                    <p>Your data is safe with us</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>24/7 Support</h3>
+                    <p>Our chatbot is always here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

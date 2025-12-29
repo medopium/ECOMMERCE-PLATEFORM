@@ -1,0 +1,42 @@
+<div class="agent-page">
+    <div class="container">
+        <h1>Pending Orders</h1>
+        <p class="subtitle">Review and process customer orders</p>
+        @if (loading()) {
+        <div class="loading-container">
+            <div class="spinner"></div>
+        </div>
+        } @else if (orders().length === 0) {
+        <div class="empty-state card">
+            <span class="empty-icon">✓</span>
+            <h3>All caught up!</h3>
+            <p>No pending orders at the moment.</p>
+        </div>
+        } @else {
+        <div class="orders-grid">
+            @for (order of orders(); track order.id) {
+            <div class="order-card card">
+                <div class="order-header">
+                    <span class="order-id">#{{ order.id }}</span>
+                    <span class="badge badge-warning">{{ order.status }}</span>
+                </div>
+                <div class="customer-info">
+                    <p><strong>{{ order.customerName }}</strong></p>
+                    <p>{{ order.customerEmail }}</p>
+                    <p>{{ order.customerPhone }}</p>
+                </div>
+                <div class="order-meta">
+                    <p>Items: {{ order.items.length }}</p>
+                    <p class="total">Total: DH {{ order.totalPrice }}</p>
+                </div>
+                <div class="order-actions">
+                    <button class="btn btn-success btn-sm" (click)="confirmOrder(order.id)">Confirm</button>
+                    <button class="btn btn-danger btn-sm" (click)="cancelOrder(order.id)">Cancel</button>
+                    <a [routerLink]="['/agent/orders', order.id]" class="btn btn-secondary btn-sm">Details</a>
+                </div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</div>

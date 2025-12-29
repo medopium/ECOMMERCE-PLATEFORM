@@ -1,0 +1,36 @@
+<header class="header">
+    <div class="container header-content">
+        <a routerLink="/" class="logo">
+            <span class="logo-icon">🛍️</span>
+            <span class="logo-text">ShopAI</span>
+        </a>
+
+        <nav class="nav">
+            <a routerLink="/" class="nav-link">Home</a>
+            @if (authService.isAdmin()) {
+            <a routerLink="/admin" class="nav-link">Admin</a>
+            }
+            @if (authService.isAgent() || authService.isAdmin()) {
+            <a routerLink="/agent/orders" class="nav-link">Orders</a>
+            }
+        </nav>
+
+        <div class="header-actions">
+            <a routerLink="/cart" class="cart-btn">
+                <span class="cart-icon">🛒</span>
+                @if (cartService.cartItemCount() > 0) {
+                <span class="cart-badge">{{ cartService.cartItemCount() }}</span>
+                }
+            </a>
+
+            @if (authService.isLoggedIn()) {
+            <div class="user-menu">
+                <span class="user-name">{{ authService.user()?.username }}</span>
+                <button class="btn btn-secondary btn-sm" (click)="logout()">Logout</button>
+            </div>
+            } @else {
+            <a routerLink="/login" class="btn btn-primary btn-sm">Login</a>
+            }
+        </div>
+    </div>
+</header>

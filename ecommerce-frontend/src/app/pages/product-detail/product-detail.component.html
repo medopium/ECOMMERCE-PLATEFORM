@@ -1,0 +1,78 @@
+<div class="product-detail-page">
+    <div class="container">
+        @if (loading()) {
+        <div class="loading-container">
+            <div class="spinner"></div>
+        </div>
+        } @else if (product()) {
+        <nav class="breadcrumb">
+            <a routerLink="/">Home</a>
+            <span>/</span>
+            <span>{{ product()!.categoryName }}</span>
+            <span>/</span>
+            <span>{{ product()!.name }}</span>
+        </nav>
+
+        <div class="product-content">
+            <div class="product-gallery">
+                <img [src]="product()!.imageUrl" [alt]="product()!.name" class="main-image">
+            </div>
+
+            <div class="product-info">
+                <span class="product-category badge badge-primary">{{ product()!.categoryName }}</span>
+                <h1 class="product-name">{{ product()!.name }}</h1>
+
+                <div class="product-price-section">
+                    <span class="price">DH {{ product()!.price }}</span>
+                    @if (product()!.stock && product()!.stock > 0) {
+                    <span class="stock-status in-stock">✓ In Stock ({{ product()!.stock }} available)</span>
+                    } @else {
+                    <span class="stock-status out-of-stock">✕ Out of Stock</span>
+                    }
+                </div>
+
+                <p class="product-description">{{ product()!.description }}</p>
+
+                <div class="quantity-section">
+                    <label>Quantity:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" (click)="decreaseQuantity()" [disabled]="quantity() <= 1">−</button>
+                        <span class="quantity">{{ quantity() }}</span>
+                        <button class="qty-btn" (click)="increaseQuantity()"
+                            [disabled]="quantity() >= (product()!.stock || 10)">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-lg" (click)="addToCart()"
+                        [disabled]="adding() || !product()!.stock">
+                        @if (adding()) {
+                        Adding to Cart...
+                        } @else if (added()) {
+                        ✓ Added to Cart!
+                        } @else {
+                        Add to Cart 🛒
+                        }
+                    </button>
+                    <a routerLink="/cart" class="btn btn-secondary btn-lg">View Cart</a>
+                </div>
+
+                <div class="product-features">
+                    <div class="feature">
+                        <span class="feature-icon">🚚</span>
+                        <span>Free Shipping</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">↩️</span>
+                        <span>Easy Returns</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Secure Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

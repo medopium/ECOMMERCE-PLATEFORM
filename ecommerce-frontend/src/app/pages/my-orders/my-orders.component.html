@@ -1,0 +1,34 @@
+<div class="orders-page">
+    <div class="container">
+        <h1>My Orders</h1>
+        @if (loading()) {
+        <div class="loading-container">
+            <div class="spinner"></div>
+        </div>
+        } @else if (orders().length === 0) {
+        <div class="empty-state">
+            <p>You haven't placed any orders yet.</p>
+        </div>
+        } @else {
+        <div class="orders-list">
+            @for (order of orders(); track order.id) {
+            <div class="order-card card">
+                <div class="order-header">
+                    <span class="order-id">Order #{{ order.id }}</span>
+                    <span class="badge" [class.badge-warning]="order.status === 'PENDING'"
+                        [class.badge-success]="order.status === 'CONFIRMED'"
+                        [class.badge-danger]="order.status === 'CANCELLED'">
+                        {{ order.status }}
+                    </span>
+                </div>
+                <div class="order-details">
+                    <p>Date: {{ order.orderDate | slice:0:10 }}</p>
+                    <p>Total: <strong>DH {{ order.totalPrice }}</strong></p>
+                    <p>Items: {{ order.items.length }}</p>
+                </div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</div>
